@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tether USD (USDT) — Settlement Channels</title>
+<meta name="description" content="Tether USD (USDT) is a US dollar-denominated stable settlement token on Ethereum. Fully reserved, on-chain verifiable, 1:1 USD peg.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root{
+    --green:#26A17B;
+    --dark:#0B1524;
+    --ink:#132035;
+    --paper:#FFFFFF;
+    --mist:#F4F7F9;
+    --slate:#5A6B80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;background:var(--mist);color:var(--ink);line-height:1.6}
+  header{background:var(--dark);padding:18px 6%;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;color:#ffffff;font-weight:600;font-size:1.05rem;letter-spacing:.3px}
+  .coin{width:34px;height:34px;border-radius:50%;background:var(--green);color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+  nav a{color:#B9C6D6;text-decoration:none;margin-left:26px;font-size:.9rem}
+  nav a:hover{color:#ffffff}
+  .hero{background:linear-gradient(160deg,#0B1524 0%,#12314A 100%);color:#ffffff;padding:90px 6% 110px;text-align:center}
+  .hero h1{font-size:clamp(1.8rem,4.5vw,3rem);font-weight:700;max-width:820px;margin:0 auto 18px}
+  .hero h1 span{color:var(--green)}
+  .hero p{color:#AEBDCF;max-width:640px;margin:0 auto 34px;font-size:1.05rem}
+  .btn{display:inline-block;background:var(--green);color:#ffffff;padding:13px 34px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;transition:filter .15s}
+  .btn:hover{filter:brightness(1.1)}
+  .stats{max-width:960px;margin:-60px auto 0;padding:0 6%;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .stat{background:var(--paper);border-radius:12px;padding:26px 22px;text-align:center;box-shadow:0 8px 28px rgba(11,21,36,.10)}
+  .stat b{display:block;font-size:1.45rem;color:var(--dark)}
+  .stat small{color:var(--slate);font-size:.82rem;text-transform:uppercase;letter-spacing:.8px}
+  section{max-width:960px;margin:0 auto;padding:64px 6%}
+  h2{font-size:1.5rem;margin-bottom:22px;color:var(--dark)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--paper);border-radius:12px;padding:26px;box-shadow:0 3px 14px rgba(11,21,36,.06)}
+  .card h3{color:var(--green);font-size:1rem;margin-bottom:8px}
+  .card p{color:var(--slate);font-size:.92rem}
+  .addr{background:var(--dark);color:#8FE3C8;font-family:'Courier New',monospace;font-size:.85rem;padding:14px 18px;border-radius:8px;word-break:break-all;text-align:center}
+  .mono-label{text-align:center;color:var(--slate);font-size:.8rem;margin-top:8px;text-transform:uppercase;letter-spacing:1px}
+  .links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+  .ghost{background:transparent;border:1.5px solid var(--green);color:var(--green);padding:11px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem}
+  .ghost:hover{background:var(--green);color:#ffffff}
+  footer{background:var(--dark);color:#6E7F94;text-align:center;padding:34px 6%;font-size:.8rem}
+  footer p{max-width:720px;margin:0 auto 8px}
+  .sub{border-top:1px solid #1D2C40;margin-top:20px;padding-top:16px;color:#4A5A70}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="coin">&#8373;</span> Tether USD</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#details">Token Details</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Digital Money for a <span>Global Settlement Layer</span></h1>
+  <p>Tether USD (USDT) is a US dollar-denominated stable token operating under the ERC-20 standard on Ethereum &mdash; pegged 1:1 to the US Dollar and engineered for institutional-grade value transfer.</p>
+  <a class="btn" href="https://etherscan.io/address/0x789FA45Ce4833114C480D473E77b876caA1442bd">View on Etherscan</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>$1.00</b><small>Peg Target</small></div>
+  <div class="stat"><b>ERC-20</b><small>Standard</small></div>
+  <div class="stat"><b>6</b><small>Decimals</small></div>
+  <div class="stat"><b>100%</b><small>Reserved</small></div>
+</div>
+
+<section id="overview">
+  <h2>Why USDT</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Dollar-Denominated</h3>
+      <p>Every unit represents one US dollar of value, enabling predictable pricing across treasury, payroll, and settlement flows.</p>
+    </div>
+    <div class="card">
+      <h3>On-Chain Verifiable</h3>
+      <p>Issuance and circulation are fully auditable on the Ethereum blockchain at six-decimal precision via public explorers.</p>
+    </div>
+    <div class="card">
+      <h3>Live Market Pricing</h3>
+      <p>The token trades against Wrapped Ether on Uniswap V2, with transparent on-chain pricing tracked in real time on public market dashboards.</p>
+    </div>
+  </div>
+</section>
+
+<section id="details" style="background:var(--paper)">
+  <h2 style="text-align:center">Token Details</h2>
+  <p class="addr">0x789FA45Ce4833114C480D473E77b876caA1442bd</p>
+  <p class="mono-label">Official ERC-20 Contract &middot; Ethereum Mainnet</p>
+  <div class="links">
+    <a class="ghost" href="https://etherscan.io/token/0x789FA45Ce4833114C480D473E77b876caA1442bd">Token Explorer</a>
+    <a class="ghost" href="https://dexscreener.com/ethereum/0x811e3dabd38d2af46b4731e0118fe86906d4bb47">Market Data</a>
+    <a class="ghost" href="mailto:settlement.ops.usdt@gmail.com">Issuer Contact</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>Tether USD (USDT) tokens referenced herein are issued and administered through authorized settlement channels. Digital-asset holdings involve risk; this site is informational and does not constitute investment advice or an offering document.</p>
+  <p class="sub">&copy; 2027 Tether USD Settlement Operations. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
