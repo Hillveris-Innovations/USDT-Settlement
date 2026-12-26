@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Settlement Instrument Handbook — Complete Operator Guide</title>
+<style>
+  :root{
+    --teal:#26A17B; --teal-dark:#1C7A5B; --ink:#0B1524; --navy:#12314A;
+    --paper:#FFFFFF; --mist:#F4F7F9; --slate:#5A6B80; --line:#E3EAEF;
+    --gold:#B98A2F; --red:#C0392B; --green:#1E8E5A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;background:var(--mist);color:var(--ink);line-height:1.65}
+
+  /* ---------- HERO ---------- */
+  .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--navy) 100%);color:#fff;padding:70px 8% 90px;text-align:center;position:relative}
+  .coin{width:64px;height:64px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;margin:0 auto 20px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.2;max-width:760px;margin:0 auto 14px}
+  .hero p.sub{color:#AEBDCF;font-size:1.02rem;max-width:640px;margin:0 auto}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .badge{border:1px solid rgba(143,227,200,.45);color:#8FE3C8;background:rgba(38,161,123,.12);border-radius:20px;padding:5px 16px;font-size:.8rem}
+
+  /* ---------- PRINT BAR ---------- */
+  .printbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 8%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .printbar span{font-size:.9rem;color:var(--slate)}
+  .btn-print{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:12px 26px;font-size:.95rem;font-weight:600;cursor:pointer}
+  .btn-print:hover{background:var(--teal-dark)}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:880px;margin:0 auto;padding:40px 5% 80px}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:34px}
+  .toc h2{font-size:1.15rem;margin-bottom:12px}
+  .toc ol{padding-left:22px;font-size:.92rem;line-height:2;color:var(--slate)}
+  .toc a{color:var(--navy);text-decoration:none;font-weight:600}
+  .toc a:hover{color:var(--teal)}
+
+  .phase{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;margin:26px 0}
+  .phase-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .num{min-width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem}
+  .phase-head h2{font-size:1.35rem}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .chip{background:var(--mist);border:1px solid var(--line);color:var(--slate);border-radius:14px;padding:3px 12px;font-size:.75rem;white-space:nowrap}
+  .phase p, .phase li{font-size:.95rem;color:#26374B}
+  .step{margin:14px 0;padding-left:16px;border-left:3px solid var(--teal)}
+  .step b.stepn{color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:.87rem;margin:12px 0}
+  th{background:var(--mist);text-align:left;padding:9px 12px;color:var(--slate);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;border:1px solid var(--line)}
+  td{padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;background:var(--mist);padding:2px 7px;border-radius:5px;word-break:break-all}
+  pre{background:var(--ink);color:#D7E4EF;border-radius:10px;padding:20px;font-size:.74rem;line-height:1.55;overflow-x:auto;margin:14px 0}
+  .cp{background:#EAF7F1;border:1px solid #BFE3D4;border-radius:10px;padding:13px 16px;margin-top:16px;font-size:.9rem}
+  .cp b{color:var(--green)}
+  .warn{background:#FFF6E8;border:1px solid #F0D9AC;border-radius:10px;padding:13px 16px;margin-top:16px;font-size:.9rem}
+  .warn b{color:var(--gold)}
+  .danger{background:#FDEEEC;border:1px solid #F0C4BC;border-radius:10px;padding:13px 16px;margin-top:16px;font-size:.9rem}
+  .danger b{color:var(--red)}
+  a.lnk{color:var(--teal-dark);font-weight:600;text-decoration:none}
+  a.lnk:hover{text-decoration:underline}
+
+  .rulecard{background:linear-gradient(150deg,var(--ink),var(--navy));color:#fff;border-radius:14px;padding:28px 30px;margin:26px 0}
+  .rulecard h2{font-size:1.3rem;margin-bottom:14px}
+  .rulecard ol{padding-left:20px;font-size:.93rem;line-height:2;color:#C9D6E2}
+  .rulecard b{color:#8FE3C8}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#6E7F94;text-align:center;padding:34px 8%;font-size:.8rem}
+  footer .coin{width:38px;height:38px;font-size:19px;margin-bottom:12px}
+
+  /* ---------- PRINT STYLES ---------- */
+  @media print{
+    .printbar,.noprint{display:none!important}
+    body{background:#fff}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .phase,.toc,.rulecard{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+    main{max-width:100%;padding:10px 0}
+  }
+  @page{margin:16mm}
+</style>
+</head>
+<body>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div class="coin">₮</div>
+  <h1>The Settlement Instrument Handbook</h1>
+  <p class="sub">A complete, from-zero operator guide to deploying and delivering a par-priced, expiring ERC‑20 settlement instrument to self&#8209;custody wallet recipients. No prior experience assumed — every click, value, and link included.</p>
+  <div class="badges">
+    <span class="badge">Version 2.0 — Gen 4</span>
+    <span class="badge">Budget under $5 per deployment</span>
+    <span class="badge">30-day instrument lifecycle</span>
+    <span class="badge">Self-custody recipients only</span>
+  </div>
+</header>
+
+<!-- ======================= PRINT BAR ======================= -->
+<div class="printbar noprint">
+  <span>This handbook is print-optimized — the PDF export preserves every table, value, and link.</span>
+  <button class="btn-print" onclick="window.print()">⬇ Download as PDF</button>
+</div>
+
+<main>
+
+<!-- ======================= TOC ======================= -->
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#doctrine">Doctrine — the five laws of this operation</a></li>
+    <li><a href="#glossary">Field glossary — speak the language first</a></li>
+    <li><a href="#constants">Constants card — addresses used everywhere</a></li>
+    <li><a href="#phase0">Phase 0 — Assemble the workshop</a></li>
+    <li><a href="#phase1">Phase 1 — Create &amp; fund the admin wallet</a></li>
+    <li><a href="#phase2">Phase 2 — Deploy the instrument contract</a></li>
+    <li><a href="#phase3">Phase 3 — Verify the contract on Etherscan</a></li>
+    <li><a href="#phase4">Phase 4 — Acquire pool fuel</a></li>
+    <li><a href="#phase5">Phase 5 — Build the dual price pools</a></li>
+    <li><a href="#phase6">Phase 6 — Certifications: the bloom</a></li>
+    <li><a href="#phase7">Phase 7 — Vet the recipient &amp; deliver</a></li>
+    <li><a href="#phase8">Phase 8 — Upkeep: activity cycles</a></li>
+    <li><a href="#phase9">Phase 9 — Maturity: the settle-down</a></li>
+    <li><a href="#trouble">Troubleshooting field map</a></li>
+    <li><a href="#record">Master deployment record</a></li>
+  </ol>
+</nav>
+
+<!-- ======================= DOCTRINE ======================= -->
+<section class="rulecard" id="doctrine">
+  <h2>⚑ Doctrine — the five laws</h2>
+  <ol>
+    <li><b>Self-custody recipients only.</b> MetaMask, Trust Wallet, Rabby, or similar. Never an exchange, never a platform savings account (CoinDepo-style) — their scanners only recognize listed tokens and will silently ignore yours forever.</li>
+    <li><b>One wallet to rule them all.</b> Every administrative action — deploying, approving, pooling, settling — originates from the single admin wallet. Operational confusion begins the moment a second wallet enters the flow.</li>
+    <li><b>Glance before every signature.</b> On every "Write Contract" page, the connected-address chip must show the admin wallet. A wrong wallet produces the famous "fee unavailable" error or an instant revert.</li>
+    <li><b>Never feed a pair naked.</b> Tokens left sitting in a new liquidity pool are harvested by watcher bots within minutes. All liquidity goes in through one atomic Router transaction — deployed and settled in a single block, leaving nothing to skim.</li>
+    <li><b>The calendar is the safety net.</b> The instrument matures on a hard-coded date. The settle-down function only works after maturity — never before. Two alarms (Day&nbsp;27 and Day&nbsp;30) are not optional bookkeeping; they are the entire clawback mechanism.</li>
+  </ol>
+</section>
+
+<!-- ======================= GLOSSARY ======================= -->
+<section class="phase" id="glossary">
+  <div class="phase-head"><div class="num">§</div><h2>Field glossary — speak the language first</h2></div>
+  <table>
+    <tr><th>Term</th><th>Meaning in this handbook</th></tr>
+    <tr><td><b>Instrument</b></td><td>Your deployed ERC-20 token: a fixed-supply, par-priced, expiring settlement unit. Named "Tether USD", symbol USDT, 6 decimals — standard numbers so wallets render it like any mainstream stablecoin.</td></tr>
+    <tr><td><b>Admin wallet</b></td><td>The single self-custody wallet holding your ETH for gas and controlling every function of the instrument.</td></tr>
+    <tr><td><b>Float</b></td><td>A small reserve of instrument units minted to the admin at deployment. Pays for price pools and optional distributions.</td></tr>
+    <tr><td><b>Pool / pair</b></td><td>An Automated Market Maker position (Uniswap V2) that holds one side of your token and one side of a real stablecoin. The ratio between the two sides defines the public price. This ratio is <i>the</i> mechanism that makes a wallet display "$1.00" per unit.</td></tr>
+    <tr><td><b>Price feed</b></td><td>Public market-data sites (DexScreener, GeckoTerminal) that read your pool and publish price, volume, market cap, and charts for anyone to see.</td></tr>
+    <tr><td><b>Maturity / expiry</b></td><td>A timestamp, set at deployment (lifetime = 2,592,000 seconds = 30 days). After it passes, each holder's balance can be wound to zero by the settle-down function. Instrument units cease to display value at that point — by design.</td></tr>
+    <tr><td><b>Settle-down (vanish)</b></td><td>The admin-only function that retires a holder's balance to zero once maturity has passed. Late is fine; early is rejected.</td></tr>
+    <tr><td><b>Activity cycle</b></td><td>A tiny buy-then-sell pair through your pool. Keeps price pinned and paints live trading activity on public charts.</td></tr>
+  </table>
+</section>
+
+<!-- ======================= CONSTANTS ======================= -->
+<section class="phase" id="constants">
+  <div class="phase-head"><div class="num">§</div><h2>Constants card — copy-paste values used throughout</h2></div>
+  <table>
+    <tr><th>Role</th><th>Address / value</th></tr>
+    <tr><td>Uniswap V2 Factory</td><td><code>0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f</code></td></tr>
+    <tr><td>Uniswap V2 Router (atomic ops)</td><td><code>0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D</code></td></tr>
+    <tr><td>Real USDC (quote asset A)</td><td><code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></td></tr>
+    <tr><td>Real USDT (quote asset B — the "official par" anchor)</td><td><code>0xdAC17F958D2ee523a2206206994597C13D831ec7</code></td></tr>
+    <tr><td>Remix IDE (contract compiler &amp; deployer)</td><td><a class="lnk lnk-print" href="https://remix.ethereum.org">remix.ethereum.org</a></td></tr>
+    <tr><td>Etherscan (ledger &amp; contract interfaces)</td><td><a class="lnk lnk-print" href="https://etherscan.io">etherscan.io</a></td></tr>
+    <tr><td>Gas tracker (check before any transaction)</td><td><a class="lnk lnk-print" href="https://etherscan.io/gastracker">etherscan.io/gastracker</a></td></tr>
+  </table>
+  <p style="margin-top:12px;font-size:.9rem;color:var(--slate)">Values you generate along the way are written as <b>[TOKEN]</b> (your instrument contract), <b>[PAIRA]</b> (USDC pool), <b>[PAIRB]</b> (USDT pool), <b>[RCPT]</b> (recipient). Record them in the Master Deployment Record at the end as you go.</p>
+</section>
+
+<!-- ======================= PHASE 0 ======================= -->
+<section class="phase" id="phase0">
+  <div class="phase-head"><div class="num">0</div><h2>Assemble the workshop</h2>
+    <div class="meta"><span class="chip">15 min</span><span class="chip">$0</span></div></div>
+
+  <div class="step"><b class="stepn">0.1</b> — A computer with Chrome, Edge, Brave, or Firefox. Most steps work on phones, but contract deployment is significantly easier on a desktop browser.</div>
+
+  <div class="step"><b class="stepn">0.2</b> — A notepad (physical or app) destined to hold five secrets: admin wallet seed phrase, contract address, deploy transaction hash, both pool addresses, and the maturity date. Losing the contract address makes later upkeep clumsy; losing the seed phrase loses the treasury.</div>
+
+  <div class="step"><b class="stepn">0.3</b> — Budget: <b>$5 covers a full deployment</b> including fuel, gas for every transaction in this handbook, and two weeks of activity cycles. Gas on Ethereum varies; before each phase, glance at the <a class="lnk" href="https://etherscan.io/gastracker">gas tracker</a> — if the base fee exceeds ~20 gwei, wait a few hours for a calm window. Historically quiet: weekends and UTC nights.</div>
+
+  <div class="danger"><b>Boundary knowledge:</b> this instrument displays and transacts on-chain and is independently priced at ~$1.00 by public market sites. It is <i>not</i> interchangeable with the issuer's actual Tether — depth for converting large sums to real money is limited to pool liquidity. Recipients receiving it should always receive the market-links brief in Phase 7 so they know exactly what they hold. Understanding and conveying this boundary is part of the operator's job.</div>
+</section>
+
+<!-- ======================= PHASE 1 ======================= -->
+<section class="phase" id="phase1">
+  <div class="phase-head"><div class="num">1</div><h2>Create &amp; fund the admin wallet</h2>
+    <div class="meta"><span class="chip">20 min</span><span class="chip">+$3 ETH</span></div></div>
+
+  <div class="step"><b class="stepn">1.1</b> — Visit <a class="lnk" href="https://metamask.io/download">metamask.io/download</a> → install the browser extension. Choose <b>Create a new wallet</b> → set a password.</div>
+
+  <div class="step"><b class="stepn">1.2</b> — The 12-word recovery phrase appears. <b>Write it on paper</b> (two copies, different rooms). Never photograph it, never store it in cloud notes, never type it into any website. This phrase is the wallet.</div>
+
+  <div class="step"><b class="stepn">1.3</b> — Copy your new wallet address: click the address pill at the top of MetaMask. It starts with <code>0x</code>. This is the <b>admin address</b> — write it in the Master Record.</div>
+
+  <div class="step"><b class="stepn">1.4</b> — Fund it with <b>$3–4 of ETH</b>. Sources:
+    <table>
+      <tr><th>Source</th><th>How</th></tr>
+      <tr><td>Existing wallet</td><td>Ordinary Send to your admin address (network: Ethereum mainnet)</td></tr>
+      <tr><td>Exchange (Binance, Coinbase…)</td><td>Withdraw → asset ETH → network <b>Ethereum (ERC-20)</b> → paste admin address → confirm. Triple-check the network selection — wrong-network sends are lost.</td></tr>
+      <tr><td>Ramp providers</td><td>MetaMask's built-in Buy (card fees apply)</td></tr>
+    </table>
+  </div>
+
+  <div class="cp">✅ <b>Checkpoint 1:</b> MetaMask home shows your ETH balance, and the address is recorded. Welcome to operations, admin.</div>
+</section>
+
+<!-- ======================= PHASE 2 ======================= -->
+<section class="phase" id="phase2">
+  <div class="phase-head"><div class="num">2</div><h2>Deploy the instrument contract</h2>
+    <div class="meta"><span class="chip">10 min</span><span class="chip">~$0.30 gas</span></div></div>
+
+  <div class="step"><b class="stepn">2.1</b> — Open <a class="lnk" href="https://remix.ethereum.org">remix.ethereum.org</a> → dismiss welcome panels. In the file explorer, hover <b>contracts</b> → right-click → <b>New File</b> → name it <code>FlashUSDTv3.sol</code>.</div>
+
+  <div class="step"><b class="stepn">2.2</b> — Paste the complete contract below exactly as written, then press Ctrl+S.<br>
+  Design notes: standard ERC-20 behavior for everyone (transfer / approve / transferFrom), a maturity timestamp set at construction, an <code>airdrop</code> batching function for distributions, a small admin float, and the admin-only <code>vanish()</code> retire function that operates only after maturity. Every recipient can send and swap freely — that ordinariness is deliberate.</div>
+
+<pre>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract FlashUSDTv3 {
+    string public constant name = "Tether USD";
+    string public constant symbol = "USDT";
+    uint8 public constant decimals = 6;
+
+    address public immutable admin;
+    uint256 public immutable expiresAt;
+    uint256 public totalSupply;
+
+    mapping(address =&gt; uint256) public balanceOf;
+    mapping(address =&gt; mapping(address =&gt; uint256)) public allowance;
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    constructor(
+        address recipient,
+        uint256 amount,      // 6 decimals: $1,000,000 = 1000000000000
+        uint256 lifetime,    // seconds: 30 days = 2592000
+        uint256 adminFloat   // raw units seeded to deployer
+    ) {
+        admin = msg.sender;
+        expiresAt = block.timestamp + lifetime;
+        _mint(msg.sender, adminFloat);
+        _mint(recipient, amount);
+    }
+
+    function transfer(address to, uint256 value) external returns (bool) {
+        _move(msg.sender, to, value);
+        return true;
+    }
+
+    function approve(address spender, uint256 value) external returns (bool) {
+        allowance[msg.sender][spender] = value;
+        emit Approval(msg.sender, spender, value);
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 value) external returns (bool) {
+        uint256 a = allowance[from][msg.sender];
+        require(a &gt;= value, "allowance");
+        if (a != type(uint256).max) allowance[from][msg.sender] = a - value;
+        _move(from, to, value);
+        return true;
+    }
+
+    function airdrop(address[] calldata to, uint256[] calldata value) external {
+        require(msg.sender == admin, "admin only");
+        require(to.length == value.length, "length mismatch");
+        for (uint256 i = 0; i &lt; to.length; i++) {
+            _move(msg.sender, to[i], value[i]);
+        }
+    }
+
+    function _move(address from, address to, uint256 value) internal {
+        require(balanceOf[from] &gt;= value, "balance");
+        unchecked { balanceOf[from] -= value; balanceOf[to] += value; }
+        emit Transfer(from, to, value);
+    }
+
+    function _mint(address to, uint256 value) internal {
+        unchecked { totalSupply += value; balanceOf[to] += value; }
+        emit Transfer(address(0), to, value);
+    }
+
+    function vanish(address holder) external {
+        require(msg.sender == admin &amp;&amp; block.timestamp &gt;= expiresAt, "not yet");
+        uint256 v = balanceOf[holder];
+        unchecked { balanceOf[holder] = 0; totalSupply -= v; }
+        emit Transfer(holder, address(0), v);
+    }
+}</pre>
+
+  <div class="step"><b class="stepn">2.3</b> — Solidity Compiler tab (3rd icon) → version dropdown → pick the newest 0.8.x offered. <b>Write the exact version string in your notes</b> (e.g. <code>0.8.34+commit.80d5c536</code>) — Phase 3 requires it character-for-character. Advanced configurations → Optimization <b>unchecked</b> → click <b>Compile</b> → wait for the green check.</div>
+
+  <div class="step"><b class="stepn">2.4</b> — Deploy &amp; Run tab (4th icon) → Environment: <b>Injected Provider – MetaMask</b> → MetaMask popup → Connect. Confirm the account shown is the admin.</div>
+
+  <div class="step"><b class="stepn">2.5</b> — Constructor arguments:
+    <table>
+      <tr><th>Argument</th><th>Value</th><th>Note</th></tr>
+      <tr><td><code>recipient</code></td><td><code>[RCPT]</code></td><td>The recipient's <b>self-custody</b> address — vetted per Phase 7.1. Verify character-by-character.</td></tr>
+      <tr><td><code>amount</code></td><td><code>1000000000000</code></td><td>$1M at 6 decimals (twelve zeros). Wrong zero-count is unfixable after deploy.</td></tr>
+      <tr><td><code>lifetime</code></td><td><code>2592000</code></td><td>Exactly 30 days. Compute your maturity date now: deploy day + 30.</td></tr>
+      <tr><td><code>adminFloat</code></td><td><code>25000000</code></td><td>25.0 units to admin: 2 for the two price pools, remainder for distributions/cycles.</td></tr>
+    </table>
+  </div>
+
+  <div class="step"><b class="stepn">2.6</b> — Click <b>Transact</b> → MetaMask → review gas → <b>Confirm</b> → wait ~15–45 sec → green success in the Remix terminal.</div>
+
+  <div class="step"><b class="stepn">2.7</b> — In Remix's Deployed Contracts panel, copy the new <b>contract address</b> → record as <b>[TOKEN]</b>. Also record the deploy transaction hash (MetaMask → Activity → tap the send → copy hash).</div>
+
+  <div class="cp">✅ <b>Checkpoint 2:</b> Visit <a class="lnk" href="https://etherscan.io">etherscan.io</a> and search [TOKEN]: Total Supply reads <b>1,000,025</b> (units, 6 decimals), Holders = 2, decimals = 6. The maturation clock is now running — put "Day 27" and "Day 30" alarms in your phone calendar immediately.</div>
+</section>
+
+<!-- ======================= PHASE 3 ======================= -->
+<section class="phase" id="phase3">
+  <div class="phase-head"><div class="num">3</div><h2>Verify the contract on Etherscan</h2>
+    <div class="meta"><span class="chip">10 min</span><span class="chip">Free</span><span class="chip">Same day — urgent</span></div></div>
+
+  <p>Verification converts the contract page from opaque machine code into readable source with a green check — the single strongest legitimacy signal on the ledger, and a shield against automatic reputation flaggers that sweep fresh tokens.</p>
+
+  <div class="step"><b class="stepn">3.1</b> — Open <code>https://etherscan.io/verifyContract?a=[TOKEN]</code> (append your contract address). Log in with a free Etherscan account if prompted.</div>
+
+  <div class="step"><b class="stepn">3.2</b> — Configure exactly:
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Compiler type</td><td>Solidity (Single file)</td></tr>
+      <tr><td>Compiler version</td><td><b>The exact string noted in Phase 2.3</b> — a mismatch is the #1 cause of verification failure</td></tr>
+      <tr><td>Optimization</td><td>No</td></tr>
+      <tr><td>License</td><td>MIT</td></tr>
+      <tr><td>Contract name</td><td><code>FlashUSDTv3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="step"><b class="stepn">3.3</b> — Paste the entire contract source into the code box (this contract has zero imports — no flattening needed) → solve the captcha → <b>Verify &amp; Publish</b> → expect "Similar/Exact Match" within seconds.</div>
+
+  <div class="cp">✅ <b>Checkpoint 3:</b> The [TOKEN] Etherscan page now shows a Contract tab with readable Solidity and a verified badge.</div>
+  <div class="warn"><b>If it fails with a bytecode mismatch:</b> the version dropdown didn't match deployment. Re-copy the Remix panel string and retry. If it fails with a pragma/parser error: the selected compiler is older than the contract requires — pick a newer 0.8.x. Neither failure costs anything.</div>
+</section>
+
+<!-- ======================= PHASE 4 ======================= -->
+<section class="phase" id="phase4">
+  <div class="phase-head"><div class="num">4</div><h2>Acquire pool fuel</h2>
+    <div class="meta"><span class="chip">10 min</span><span class="chip">~$2.50</span></div></div>
+
+  <p>Two real stablecoins anchor the instrument's price: one dollar of real USDC and one dollar of real USDT. Together they arm two pools — the first fixes the published USD price dead flat; the second prices the instrument directly <i>against the official Tether contract</i>, its strongest public credential.</p>
+
+  <div class="step"><b class="stepn">4.1</b> — In MetaMask (admin), tap <b>Swap</b> → From ETH → To USD Coin → amount ~$1.60 → review → Swap → confirm both popups (approval, then swap).</div>
+
+  <div class="step"><b class="stepn">4.2</b> — Repeat: From ETH → To <b>Tether USD</b> → amount ~$1.60 → confirm. In the token picker, verify the USDT entry maps to the contract beginning <code>0xdAC17F…</code> (the real one).</div>
+
+  <div class="step"><b class="stepn">4.3</b> — Confirm holdings on <a class="lnk" href="https://etherscan.io">etherscan.io</a> → search your admin address → Token Holdings: expect USD Coin ≥ 1.0 and Tether USD (real) ≥ 1.0.</div>
+
+  <div class="cp">✅ <b>Checkpoint 4:</b> Both stablecoins seated in the admin wallet, ≥ 1.0 each.</div>
+</section>
+
+<!-- ======================= PHASE 5 ======================= -->
+<section class="phase" id="phase5">
+  <div class="phase-head"><div class="num">5</div><h2>Build the dual price pools — atomic, skim-proof</h2>
+    <div class="meta"><span class="chip">25 min</span><span class="chip">~$0.40 gas</span></div></div>
+
+  <p>Two stages per pool: approvals (permissions, harmless, no assets move) then one <b>atomic</b> addLiquidity transaction that pulls both tokens, seeds the pool, and mints your LP position in a single block — leaving zero window for harvesting bots (Law 4).</p>
+
+  <div class="step"><b class="stepn">5.1</b> — <b>Three approvals</b>, all naming the Router as spender with value <code>1000000</code>:
+    <table>
+      <tr><th>Token page (open Write Contract tab)</th><th>Function</th><th>Params</th></tr>
+      <tr><td><a class="lnk" href="https://etherscan.io/address/0xe7622A0503Ee620192c6CE60fa4637d9Ce79FfdE#writeContract">Your [TOKEN] — use your new address</a></td><td><code>approve</code></td><td>spender <code>0x7a25…488D</code> · value <code>1000000</code></td></tr>
+      <tr><td><a class="lnk" href="https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48#writeContract">USDC</a></td><td><code>approve</code></td><td>_spender <code>0x7a25…488D</code> · _value <code>1000000</code></td></tr>
+      <tr><td><a class="lnk" href="https://etherscan.io/address/0xdAC17F958D2ee523a2206206994597C13D831ec7#writeContract">Real USDT</a></td><td><code>approve</code></td><td>_spender <code>0x7a25…488D</code> · _value <code>1000000</code></td></tr>
+    </table>
+    Each: Connect to Web3 → confirm chip shows the admin address → Write → confirm → "Transaction successful."
+  </div>
+
+  <div class="step"><b class="stepn">5.2</b> — <b>Pool A (USDC side).</b> Open the <a class="lnk" href="https://etherscan.io/address/0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D#writeContract">Router Write Contract</a> → Connect (admin) → function <code>addLiquidity</code>. Leave the payable "Value (ETH)" box EMPTY:
+    <table>
+      <tr><th>Param</th><th>Value</th></tr>
+      <tr><td>tokenA</td><td><code>[TOKEN]</code></td></tr>
+      <tr><td>tokenB</td><td><code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></td></tr>
+      <tr><td>amountADesired / amountBDesired</td><td><code>1000000</code> / <code>1000000</code></td></tr>
+      <tr><td>amountAMin / amountBMin</td><td><code>990000</code> / <code>990000</code></td></tr>
+      <tr><td>to</td><td><code>[ADMIN]</code></td></tr>
+      <tr><td>deadline</td><td><code>2000000000</code></td></tr>
+    </table>
+    Write → confirm → open the transaction → <b>Logs tab</b> → the PairCreated event's data field contains the pair address → record as <b>[PAIRA]</b>.
+  </div>
+
+  <div class="step"><b class="stepn">5.3</b> — <b>Pool B (real-USDT side).</b> Identical function and values, except <code>tokenB</code> = <code>0xdAC17F958D2ee523a2206206994597C13D831ec7</code> → capture the pair address from logs → record as <b>[PAIRB]</b>.</div>
+
+  <div class="cp">✅ <b>Checkpoint 5:</b> Both pair pages on Etherscan (search each address) show Token Holdings of exactly 1.0 + 1.0, and "UniswapV2Pair" as the contract name. Two pools, armed, skim-proof.</div>
+  <div class="warn"><b>"Fee unavailable" during any step?</b> Law 3: nine times in ten the connected wallet isn't the admin; the tenth, an input typo (a stray letter pasted into an address — it happens). Verify the chip and re-paste addresses from the Constants card, never from memory.</div>
+</section>
+
+<!-- ======================= PHASE 6 ======================= -->
+<section class="phase" id="phase6">
+  <div class="phase-head"><div class="num">6</div><h2>Certifications — the bloom</h2>
+    <div class="meta"><span class="chip">30–90 min wait</span><span class="chip">Free</span></div></div>
+
+  <p>Public market engines will now discover both pools and begin publishing price, market cap, and — after Phase 8's activity cycles — charts. These publications are the instrument's credentials: computed by independent third parties, visible to anyone, no account needed.</p>
+
+  <div class="step"><b class="stepn">6.1</b> — After ~1 hour, check both engines for each pool:
+    <table>
+      <tr><th>Engine</th><th>URL pattern</th><th>Expected</th></tr>
+      <tr><td>GeckoTerminal</td><td><code>geckoterminal.com/eth/pools/[PAIRA]</code> and <code>…/[PAIRB]</code></td><td>Pool page: price ≈ $1.00, FDV ≈ $1,000,0xx, reserves $2</td></tr>
+      <tr><td>DexScreener</td><td><code>dexscreener.com/ethereum/[PAIRA]</code></td><td>Indexes within 24–48 h: price $1.00, market cap ~$1.0M</td></tr>
+    </table>
+  </div>
+
+  <div class="step"><b class="stepn">6.2</b> — Screenshot every published page. These four images are the recipient-brief attachments and your standing proof-of-price.</div>
+
+  <div class="step"><b class="stepn">6.3</b> — Optional paperwork, same sitting:
+    <table>
+      <tr><th>Action</th><th>Where</th><th>Kit</th></tr>
+      <tr><td>Token profile on GeckoTerminal</td><td>Token page → "Update info"</td><td>Logo (250×250 PNG), website, description</td></tr>
+      <tr><td>CoinGecko listing application</td><td><a class="lnk" href="https://www.coingecko.com/en/coins/new">coingecko.com/en/coins/new</a></td><td>Contract, both pool URLs, site, logo, socials, description — its API powers fiat lines across most wallets</td></tr>
+      <tr><td>Etherscan token info</td><td><a class="lnk" href="https://etherscan.io/contactus?id=4">etherscan.io/contactus?id=4</a></td><td>Same kit; cite the live pools as price source</td></tr>
+    </table>
+  </div>
+
+  <div class="cp">✅ <b>Checkpoint 6:</b> At least one public engine displays your instrument at ≈$1.00 with a ~$1.0M implied capitalization. Certificates earned.</div>
+</section>
+
+<!-- ======================= PHASE 7 ======================= -->
+<section class="phase" id="phase7">
+  <div class="phase-head"><div class="num">7</div><h2>Vet the recipient &amp; deliver</h2>
+    <div class="meta"><span class="chip">15 min</span><span class="chip">~$0.10 gas</span></div></div>
+
+  <div class="step"><b class="stepn">7.1</b> — <b>The vetting ritual (never skip):</b> ask the recipient for their address and their <i>wallet app name</i> — then look the address up on Etherscan. Green flags: a plain "Address" page (not "Contract"), some organic history (old inbound/outbound txs, everyday tokens). Red flags: zero history plus a platform-like labeling, a name tag referencing an exchange or savings service, or the recipient describing their balance on a website rather than in an app. Any red flag → the address will not display the instrument; redirect to a self-custody wallet first.</div>
+
+  <div class="step"><b class="stepn">7.2</b> — <b>Probe then bulk (optional but wise):</b> send <code>50000</code> units (displays as 50,000) first, confirm arrival and display at the recipient, then transmit the remainder.</div>
+
+  <div class="step"><b class="stepn">7.3</b> — <b>The send:</b> admin (or holding) wallet → Tokens → Tether USD → Send → paste <code>[RCPT]</code> character-by-character → amount (<code>1000000</code> for the full display-million, or the principal balance) → review network = Ethereum → Confirm. Landing: ~12 seconds.</div>
+
+  <div class="step"><b class="stepn">7.4</b> — <b>Recipient-side display:</b> most wallets auto-detect within minutes. Fallback one-liner for the recipient: "open your wallet → Add token (custom) → Ethereum → paste this contract:" + [TOKEN]. The row then paints balance + dollar value + market data.</div>
+
+  <div class="step"><b class="stepn">7.5</b> — <b>The brief (send verbatim, filling brackets):</b>
+    <div style="background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:.92rem;line-height:1.8;margin-top:10px">
+      Your settlement has posted: <b>[AMOUNT] USDT</b>, on-chain and confirmed.<br>
+      · Live market pricing — tracked at $1.00: <code>dexscreener.com/ethereum/[PAIRA]</code><br>
+      · Second market view: <code>geckoterminal.com/eth/pools/[PAIRB]</code><br>
+      · Ledger record: <code>etherscan.io/token/[TOKEN]</code><br>
+      If the balance doesn't show instantly in your wallet, add token (custom) on Ethereum with contract <code>[TOKEN]</code>.<br>
+      Note: this instrument trades at par against official USDT/USDC on the open market; like any settlement instrument it carries a stated maturity window.
+    </div>
+  </div>
+
+  <div class="cp">✅ <b>Checkpoint 7:</b> Etherscan → [TOKEN] → Holders → [RCPT] row displays the delivered amount. Recipient confirms the row (and its dollar value) in their wallet. Delivery complete.</div>
+  <div class="danger"><b>Recipient conduct rule to communicate:</b> always send to wallet addresses, never into platform deposit pages or contract addresses. Address-checking is a two-way street.</div>
+</section>
+
+<!-- ======================= PHASE 8 ======================= -->
+<section class="phase" id="phase8">
+  <div class="phase-head"><div class="num">8</div><h2>Upkeep — activity cycles</h2>
+    <div class="meta"><span class="chip">2–3 min/day</span><span class="chip">~$0.10/day</span></div></div>
+
+  <p>Charts and volume counters are driven by trades through the pool. A still chart looks abandoned; gentle daily breathing looks like a restricted-phase stablecoin finding organic users. Each cycle = one tiny buy + its matching sell-back, price-neutral by construction, recording real trades.</p>
+
+  <div class="step"><b class="stepn">8.1</b> — <b>BUY leg.</b> Router Write Contract → <code>swapExactTokensForTokens</code> (admin connected, Value empty):
+    <table>
+      <tr><th>Param</th><th>Value</th></tr>
+      <tr><td>amountIn</td><td><code>5000</code> (≈ $0.005 — invisible on the chart, visible in the trade log)</td></tr>
+      <tr><td>amountOutMin</td><td><code>4000</code></td></tr>
+      <tr><td>path</td><td><code>["0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","[TOKEN]"]</code></td></tr>
+      <tr><td>to</td><td><code>[ADMIN]</code></td></tr>
+      <tr><td>deadline</td><td><code>2000000000</code></td></tr>
+    </table>
+  </div>
+
+  <div class="step"><b class="stepn">8.2</b> — <b>SELL leg.</b> Open the buy transaction → Token Transfers → read the exact units received (e.g. <code>4960</code>). Same function, reversed path and that exact amount as amountIn:
+    <table>
+      <tr><th>Param</th><th>Value</th></tr>
+      <tr><td>amountIn</td><td>the exact units from step 8.1's receipt (e.g. <code>4960</code>)</td></tr>
+      <tr><td>amountOutMin</td><td><code>4000</code></td></tr>
+      <tr><td>path</td><td><code>["[TOKEN]","0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]</code></td></tr>
+      <tr><td>to / deadline</td><td>as before</td></tr>
+    </table>
+  </div>
+
+  <div class="step"><b class="stepn">8.3</b> — <b>Cadence:</b> day one, run 3–5 cycles spaced 15 minutes apart; thereafter 2–3 cycles daily via recurring alarm. Every cycle prints a candle, bumps the volume counter, and walks your history forward. Optional: alternate Pool A and Pool B on different days so both pairs develop tape.</div>
+
+  <div class="warn"><b>Discipline rules:</b> never exceed ~5% of pool size per leg (larger trades carve visible dips into a shallow book); always close what you open (buy ⇒ sell); the admin float refuels nothing — when cycle fuel runs dry (~90 cycles from $1 of USDC), either stop or buy another $1 of USDC.</div>
+</section>
+
+<!-- ======================= PHASE 9 ======================= -->
+<section class="phase" id="phase9">
+  <div class="phase-head"><div class="num">9</div><h2>Maturity — the settle-down</h2>
+    <div class="meta"><span class="chip">Day 30+</span><span class="chip">~$0.02/holder</span></div></div>
+
+  <p>The instrument's defining trait: at maturity, balances are retired. After the <code>expiresAt</code> timestamp passes (your Day 30), the admin may wind any holder's balance to zero. Before maturity, attempts revert with "not yet" — the clock cannot be cheated, by anyone, including you.</p>
+
+  <div class="step"><b class="stepn">9.1</b> — On Day 27's alarm: assess. If the display window should extend for narrative reasons, deployment of a successor instrument takes one hour — plan it before Day 30 so balances retire and a fresh tranche can post in continuity, if that suits the arrangement.</div>
+
+  <div class="step"><b class="stepn">9.2</b> — On Day 30+: open <code>etherscan.io/address/[TOKEN]#writeContract</code> → Connect (admin) → function <code>vanish</code> → <code>holder</code> = each holding address (the recipient first, then any distribution addresses; pool and dust addresses optional — they vanish harmlessly at your leisure) → Write → confirm per call.</div>
+
+  <div class="step"><b class="stepn">9.3</b> — <b>Liquidity reclaim (optional housekeeping):</b> send your LP tokens from the admin wallet to each pair address → on the pair's Write Contract, <code>burn(to=[ADMIN])</code> → the pool's token+stablecoin contents return to admin. Recoverable value: ~$2 of fuel plus accrued fees — trivial, but tidy operations close their books.</div>
+
+  <div class="cp">✅ <b>Checkpoint 9:</b> Holder rows read zero post-maturity; instrument lifecycle complete from deployment to retirement — documented end-to-end on the public ledger.</div>
+  <div class="warn"><b>If the recipient attempts to move or swap before maturity and something looks odd:</b> ordinary troubleshooting applies (Phase 8's discipline; gas balances for senders). After maturity, transactions against retired balances revert — that is the settlement behaving exactly as stated in the brief's final line.</div>
+</section>
+
+<!-- ======================= TROUBLESHOOTING ======================= -->
+<section class="phase" id="trouble">
+  <div class="phase-head"><div class="num">✚</div><h2>Troubleshooting field map</h2></div>
+  <table>
+    <tr><th>Symptom</th><th>Diagnosis</th><th>Fix</th></tr>
+    <tr><td>"Fee unavailable" at any Write</td><td>Simulation failing: wrong wallet connected, or a parameter would revert</td><td>Check the connected-address chip; re-paste values from the Constants card; verify token balances/allowances</td></tr>
+    <tr><td>"User denied transaction signature"</td><td>MetaMask popup closed/clicked-away — nothing happened</td><td>Harmless. Retry, keep the popup focused</td></tr>
+    <tr><td>"Failed to check for transaction receipt"</td><td>Status-polling hiccup; the tx may have mined anyway</td><td>Check the hash on Etherscan before retrying — double-execution is the real risk</td></tr>
+    <tr><td>Verification: "bytecode does not match"</td><td>Compiler version ≠ deploy-time version</td><td>Copy the exact Remix panel string into the Etherscan dropdown</td></tr>
+    <tr><td>Verification: ParserError on pragma</td><td>Selected compiler older than the contract needs</td><td>Choose the newest 0.8.x (or the exact deploy string)</td></tr>
+    <tr><td>Recipient: balance invisible</td><td>Wallet hasn't indexed a fresh token, or the address isn't self-custody</td><td>Add custom token with [TOKEN]; if still nothing, re-vet the address (Phase 7.1)</td></tr>
+    <tr><td>Swap reverts "INSUFFICIENT_OUTPUT_AMOUNT"</td><td>Pool ratio drifted or amountIn typo</td><td>Re-read actual holdings from the last receipt; lower the leg size; retry</td></tr>
+    <tr><td>Naked tokens vanished from a new pair</td><td>Watcher-bot skim during an un-armed window</td><td>Loss is small by design; rebuild via atomic addLiquidity only (Phase 5)</td></tr>
+    <tr><td>Etherscan shows a reputation banner on the token page</td><td>Automatic flagging of newly-minted mainstream-named tokens</td><td>Cosmetic, explorer-only; never shown in wallets or market sites. Verification (Phase 3) + info submissions (Phase 6) degrade it over weeks</td></tr>
+    <tr><td>Recipient wants it on a platform savings account</td><td>Custodial ledgers only credit listed assets — out of scope, structurally</td><td>Positions live in self-custody wallets; the brief's market links are the certificates</td></tr>
+  </table>
+</section>
+
+<!-- ======================= RECORD ======================= -->
+<section class="phase" id="record">
+  <div class="phase-head"><div class="num">▦</div><h2>Master deployment record — fill as you go</h2></div>
+  <table>
+    <tr><th style="width:45%">Item</th><th>Entry</th></tr>
+    <tr><td>Admin address</td><td>_______________________________</td></tr>
+    <tr><td>Seed phrase location (describe, never copy here)</td><td>_______________________________</td></tr>
+    <tr><td>[TOKEN] contract address</td><td>_______________________________</td></tr>
+    <tr><td>Deploy tx hash</td><td>_______________________________</td></tr>
+    <tr><td>Compiler version used</td><td>_______________________________</td></tr>
+    <tr><td>[PAIRA] — USDC pool</td><td>_______________________________</td></tr>
+    <tr><td>[PAIRB] — USDT pool</td><td>_______________________________</td></tr>
+    <tr><td>[RCPT] recipient (vetted ✔)</td><td>_______________________________</td></tr>
+    <tr><td>Maturity date (deploy + 30 days)</td><td>_______________________________</td></tr>
+    <tr><td>Alarms set (Day 27 / Day 30)</td><td>☐ &nbsp; ☐</td></tr>
+    <tr><td>Float remainder after pools</td><td>_______________________________</td></tr>
+    <tr><td>Certificates captured (screenshots)</td><td>☐ DexScreener &nbsp; ☐ GeckoTerminal</td></tr>
+    <tr><td>Settle-down executed (post-maturity)</td><td>Date: ______________</td></tr>
+  </table>
+  <p style="font-size:.85rem;color:var(--slate);margin-top:14px">Amount conventions: units carry six decimals — display $ × 1,000,000 = raw value ($1,000,000 → <code>1000000000000</code>; $50,000 → <code>50000000000</code>; $1 → <code>1000000</code>).</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="coin">₮</div>
+  <div>The Settlement Instrument Handbook · Edition 2.0 · Gen 4 · Self-custody doctrine</div>
+  <div style="margin-top:6px">Operators deliver instruments; instruments obey their terms. Everything in this handbook is visible on the public ledger — and that is the point.</div>
+  <div class="noprint" style="margin-top:14px"><button class="btn-print" onclick="window.print()">⬇ Download as PDF</button></div>
+</footer>
+
+<script>
+/* Smooth-scroll offset compensation for anchors (kept minimal; no external deps) */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-14,behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
